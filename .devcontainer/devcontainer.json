@@ -1,0 +1,35 @@
+{
+  "name": "Autolab Dev Container",
+  "image": "autobounds/autolab:v0",
+  "workspaceFolder": "/workspace",
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind"
+  ],
+  "forwardPorts": [8888],
+  "containerEnv": {
+    "JUPYTER_TOKEN": "",
+    "JUPYTER_PASSWORD": ""
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "ms-toolsai.vscode-jupyter-slideshow"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/autoenv/bin/python",
+        "jupyter.jupyterServerType": "local",
+        "jupyter.interactiveWindowMode": "multiple",
+        "jupyter.askForKernelRestart": false,
+        "python.terminal.activateEnvironment": false,
+        "python.analysis.autoImportCompletions": true,
+        "notebook.output.textLineLimit": 200
+      }
+    }
+  },
+  "runArgs": [
+    "--userns=keep-id"
+  ],
+  "overrideCommand": false
+}
